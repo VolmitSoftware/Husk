@@ -61,8 +61,6 @@ gradle.projectsEvaluated {
         schema: 1,
         id: 'husk',
         name: husk.projectName,
-        sandbox: 'per-target',
-        parallelTargets: true,
         sourceDependencies: ['volmlib'],
         targets: targets
     ]
