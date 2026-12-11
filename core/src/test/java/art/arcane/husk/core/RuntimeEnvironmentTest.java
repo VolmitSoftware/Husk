@@ -23,6 +23,9 @@ class RuntimeEnvironmentTest {
             "26.1.2.build.74-stable,26.1.2",
             "26.3.build.9-alpha,26.3",
             "26.3-R0.1-SNAPSHOT,26.3",
+            "26.4-R0.1-SNAPSHOT,26.4",
+            "26.4.build.58-alpha,26.4",
+            "26.4.1-R0.1-SNAPSHOT,26.4.1",
             "26.2,26.2"
     })
     void extractsMinecraftReleaseFromBukkitServerVersion(String serverVersion, String minecraftVersion) {

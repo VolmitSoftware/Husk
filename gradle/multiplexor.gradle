@@ -1,5 +1,5 @@
 gradle.projectsEvaluated {
-    Jar bukkitArchive = project(':bukkit').tasks.named('shadowJar', Jar).get()
+    File bukkitArchive = project(':bukkit').tasks.named('packedJar').get().outputJar.get().asFile
     List<Map<String, Object>> targets = [[
         id: 'core',
         tasks: [':core:check'],
@@ -18,7 +18,7 @@ gradle.projectsEvaluated {
         workers: 2,
         dependsOn: ['husk:core'],
         artifacts: [[
-            path: relativePath(bukkitArchive.archiveFile.get().asFile),
+            path: relativePath(bukkitArchive),
             role: 'runtime',
             platforms: ['plugin'],
             minecraftVersions: minecraftTargets.keySet().toList()

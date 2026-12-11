@@ -1,7 +1,21 @@
+import art.arcane.volmit.packaging.PackagingArtifact
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = uri('https://jitpack.io') }
+    }
+    dependencies {
+        classpath('com.github.VolmitSoftware.VolmLib:packaging:master-SNAPSHOT')
+    }
+}
+
 plugins {
     id 'java'
     id 'com.gradleup.shadow' version '9.5.1'
 }
+
+apply plugin: 'art.arcane.volmit-packaging'
 
 ext.huskRoot = projectDir.parentFile
 apply from: '../gradle/identity.gradle'
@@ -21,6 +35,25 @@ tasks.named('processResources').configure {
 }
 tasks.named('shadowJar').configure {
     archiveFileName.set("${husk.projectName} v${version} [CraftBukkit] ${minecraftTargets.keySet().first()}-${minecraftTargets.keySet().last()}.jar")
+}
+
+String namespace = husk.projectGroup.replace('.', '/')
+pluginPackaging {
+    artifacts {
+        create('distribution') {
+            taskName = 'shadowJar'
+            maximumBytes = PackagingArtifact.SPIGOT_CAP_BYTES
+            packed = true
+            stripDirectories = true
+            stripLocalVariables = true
+            requiredEntries = ['plugin.yml', "${namespace}/bukkit/HuskPlugin.class".toString()]
+            forbiddenPrefixes = ['org/bukkit/', 'io/papermc/', 'net/minecraft/', 'art/arcane/volmit/packaging/', 'org/gradle/']
+            // Only the bundled libraries are tree-shaken; the config codecs read the plugin's own classes reflectively.
+            shrinkKeep = ["-keep class !${husk.projectGroup}.internal.**,${husk.projectGroup}.** { *; }".toString()]
+            // gradle/shadow.gradle bundles VolmLib without the libraries its unused classes name; Adventure's IntelliJ annotations are compile-only.
+            shrinkDontwarn = ["${husk.projectGroup}.internal.volmlib.**".toString(), 'org.intellij.lang.annotations.**']
+        }
+    }
 }
 
 minecraftTargets.keySet().each { String target ->

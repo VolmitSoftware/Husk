@@ -1,0 +1,2 @@
+# The startup splash is coloured per glyph with legacy codes, which the plugin logger would print as raw text.
+art/arcane/husk/bukkit/HuskPlugin.java getConsoleSender().sendMessage(

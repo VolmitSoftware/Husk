@@ -81,7 +81,7 @@ tasks.register('distributions', Sync) {
     group = 'build'
     description = 'Builds all supported distributions into build/distributions.'
     dependsOn(matrixBuilds, ':bukkit:build')
-    from(project(':bukkit').tasks.named('shadowJar'))
+    from(project(':bukkit').tasks.named('packedJar'))
     ['fabric', 'forge', 'neoforge'].each { String loader ->
         minecraftTargets.keySet().each { String target ->
             if (loader == 'neoforge' && minecraftTargets[target].neoforgeUsesForge) {

@@ -13,15 +13,16 @@ tasks.withType(JavaCompile).configureEach { options.release.set((int) targetProp
 
 sourceSets.main.java.srcDir('../mod-common/src/main/java')
 sourceSets.main.resources.srcDir('../mod-common/src/main/resources')
+// src/main holds the newest Minecraft's shape. Each target lists the overlays under src/ that replace main's files, most
+// specific last: a file in a later overlay wins over the same path in an earlier one or in main.
+List<String> overlayNames = (List<String>) targetProperties.overlays
 for (String kind : ['java', 'resources']) {
     org.gradle.api.file.SourceDirectorySet directories = kind == 'java' ? sourceSets.main.java : sourceSets.main.resources
     List<File> overlays = []
-    if (targetProperties.sourceFamily != null) {
-        overlays.add(file("../mod-common/src/families/${targetProperties.sourceFamily}/${kind}"))
-        overlays.add(file("src/families/${targetProperties.sourceFamily}/${kind}"))
+    for (String overlayName : overlayNames) {
+        overlays.add(file("../mod-common/src/${overlayName}/${kind}"))
+        overlays.add(file("src/${overlayName}/${kind}"))
     }
-    overlays.add(file("../mod-common/src/versions/${target}/${kind}"))
-    overlays.add(file("src/versions/${target}/${kind}"))
     for (File overlay : overlays) {
         directories.srcDir(overlay)
     }

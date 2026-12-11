@@ -22,7 +22,7 @@ tasks.named('shadowJar').configure {
     relocate('com.google.gson', "${husk.projectGroup}.internal.gson")
     relocate('net.kyori', "${husk.projectGroup}.internal.kyori")
     relocate('com.moandjiezana.toml', "${husk.projectGroup}.internal.toml")
-    exclude('META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class')
+    exclude('META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/maven/**', 'module-info.class')
     from(new File(huskRoot, 'LICENSE'))
     archiveClassifier.set('')
 }
